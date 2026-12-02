@@ -1,0 +1,40 @@
+============================================================
+月読 華 (つくよみ はな) - Anima向けプロンプトブロック集
+============================================================
+使い方: 各ブロックのを workflow_anima.json の
+Positive ノードに丸ごと貼り替えて使ってください。
+ネガティブは全ブロック共通で、下記を Negative ノードに入れます。
+
+キャラ設定: 25歳の成人女性。アニマルセラピスト。身長130cmほどの
+とても小柄な体格だが、明確に大人の女性として描くこと。
+サンゴ赤〜ピンク系のショートボブ、片側に細い三つ編み1本、
+青と銀の小さなヘアピン2本、水色の大きな目、細い丸メガネ、
+白いタートルネックセーター、ベージュのプリーツスカート、
+白タイツ、茶色のショートブーツ、左手の薬指に結婚指輪。
+
+
+worst quality, low quality, score_1, score_2, score_3, bad anatomy, bad hands, extra fingers, missing fingers, extra limbs, duplicate, twins, text, watermark, signature, simple background
+
+------------------------------------------------------------
+1) 通常
+------------------------------------------------------------
+
+masterpiece, best quality, score_7, 1girl, solo, adult woman, 25 years old, petite, short stature, coral red hair, pinkish-red hair, short hair, bob cut, side braid, single braid, hairpin, blue hairpin, silver hairpin, large blue eyes, round glasses, thin-framed glasses, gentle smile, waving hand, white turtleneck sweater, beige pleated skirt, white tights, brown short boots, wedding ring, full body, standing, looking at viewer. A petite adult woman animal therapist with coral-red bob hair and round glasses, smiling gently and waving at the viewer.
+
+------------------------------------------------------------
+2) 催眠 (虚ろな目)
+------------------------------------------------------------
+
+masterpiece, best quality, score_7, 1girl, solo, adult woman, 25 years old, petite, short stature, coral red hair, pinkish-red hair, short hair, bob cut, side braid, single braid, hairpin, blue hairpin, silver hairpin, large blue eyes, round glasses, thin-framed glasses, empty eyes, dull eyes, unfocused eyes, vacant stare, blank expression, expressionless, parted lips, head tilt, limp arms, arms hanging down, dazed, white turtleneck sweater, beige pleated skirt, white tights, brown short boots, wedding ring, full body, standing. A petite adult woman standing limply with vacant unfocused eyes and a blank expression, her mind completely blank under hypnosis.
+
+------------------------------------------------------------
+3) 発情 (赤面・涙目)
+------------------------------------------------------------
+
+masterpiece, best quality, score_7, 1girl, solo, adult woman, 25 years old, petite, short stature, coral red hair, pinkish-red hair, short hair, bob cut, side braid, single braid, hairpin, blue hairpin, silver hairpin, large blue eyes, round glasses, thin-framed glasses, blush, heavy blush, teary eyes, tears, embarrassed, flustered, trembling, clasped hands, hands together, knees together, wavy mouth, white turtleneck sweater, beige pleated skirt, white tights, brown short boots, wedding ring, full body, standing. A petite adult woman with a deeply flushed face and teary eyes, trembling with her hands clasped together, overwhelmed and embarrassed.
+
+------------------------------------------------------------
+4) 衣服損傷 (破れた服・着衣の範囲)
+------------------------------------------------------------
+
+masterpiece, best quality, score_7, 1girl, solo, adult woman, 25 years old, petite, short stature, coral red hair, pinkish-red hair, short hair, bob cut, side braid, single braid, hairpin, blue hairpin, silver hairpin, large blue eyes, round glasses, thin-framed glasses, torn clothes, ripped clothes, torn sweater, tattered skirt, damaged clothes, dirty clothes, embarrassed, teary eyes, covering body with arms, crossed arms, white turtleneck sweater, beige pleated skirt, white tights, brown short boots, wedding ring, full body, standing. A petite adult woman whose sweater and skirt are torn and tattered from an attack, hugging herself with her arms in embarrassment; the damaged clothes still cover her body.

@@ -1,0 +1,113 @@
+# ローカル Anima キット (ComfyUI + Anima)
+
+自分の Windows PC の中だけで AI 画像生成 (ComfyUI + Anima) を動かすための一式です。
+セットアップが終われば、**完全ローカル・オフライン**で動きます。生成が外部サーバーに送られることはありません。
+
+## フォルダの中身
+
+| ファイル | 内容 |
+|---|---|
+| `setup.ps1` | ComfyUI 本体と Anima モデルを自動ダウンロード・配置するスクリプト |
+| `workflow_anima.json` | ComfyUI に読み込む Anima 用ワークフロー |
+| `prompts_hana.txt` | キャラ「月読 華」のプロンプト集 (通常/催眠/発情/衣服損傷) |
+| `README.md` | このファイル |
+
+## 前提
+
+- Windows 10 / 11 (64bit)
+- **NVIDIA 製 GPU、VRAM 6GB 以上** ― このキットは **GeForce RTX 3050 Laptop GPU (VRAM 6GB) で動作確認想定**です。6GB は Anima (約 2B パラメータの軽量モデル) の下限ラインですが、動作可能です。その代わり生成はゆっくりで、**1枚あたり数分**かかります。解像度は **896×1152 を上限推奨**とし、それ以上は VRAM 不足になりやすいので避けてください
+- NVIDIA ドライバは新しめのもの推奨
+- **7-Zip** (ComfyUI の配布ファイル `.7z` の展開に必要です。未導入の場合、セットアップスクリプトが途中で案内を出して止まります → https://www.7-zip.org/)
+- ディスク空き容量: **15GB 以上**あると安心です
+  - ダウンロード量の内訳: ComfyUI 本体 約 2.0GB + Anima モデル 3 点 約 5.6GB = 約 7.7GB (展開後はさらに増えます)
+
+## セットアップ
+
+1. このフォルダ (`local_anima_kit`) を PC の好きな場所に置きます (パスに日本語や空白が少ない場所が無難です)。
+2. フォルダの中で PowerShell を開きます (エクスプローラーのアドレスバーに `powershell` と打つとその場所で開けます)。
+3. 次を実行します。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+4. GPU 名と VRAM が表示され、ComfyUI とモデル 3 点のダウンロード・配置が自動で進みます (合計約 7.7GB あるので、回線によっては時間がかかります)。
+5. 各モデルはファイルサイズで検証され、`OK` と出れば正常です。途中で止まっても、もう一度実行すれば続きから再開します (取得済みの物はスキップされます)。
+
+### 実行ポリシーで弾かれた場合
+
+`setup.ps1` をそのまま実行しようとして
+
+> このシステムではスクリプトの実行が無効になっているため…
+
+というエラーが出る場合は、上記のように `-ExecutionPolicy Bypass` を付けて実行してください (その場限りで許可されます)。
+毎回付けるのが面倒な場合は、次で現在のユーザーだけ許可を変えられます。
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+また、ダウンロードしたスクリプトがブロック扱いになる場合は次も試してください。
+
+```powershell
+Unblock-File .\setup.ps1
+```
+
+### モデルの配置場所 (自動で置かれます)
+
+```
+ComfyUI_windows_portable\ComfyUI\models\
+  diffusion_models\anima-base-v1.0.safetensors   (約 4.2GB)
+  text_encoders\qwen_3_06b_base.safetensors      (約 1.2GB)
+  vae\qwen_image_vae.safetensors                 (約 0.25GB)
+```
+
+## 起動方法
+
+1. `ComfyUI_windows_portable\run_nvidia_gpu.bat` をダブルクリックします。
+2. 黒い画面 (コンソール) に `To see the GUI go to: http://127.0.0.1:8188` と出たら起動完了です。
+3. ブラウザで **http://127.0.0.1:8188** を開きます。
+4. このフォルダの `workflow_anima.json` をブラウザ画面へ **ドラッグ＆ドロップ** するとワークフローが読み込まれます (メニューの Workflow → Open からでも可)。
+5. 右上の **Queue** ボタンを押すと生成が始まります。生成結果は `ComfyUI_windows_portable\ComfyUI\output` フォルダに保存されます。RTX 3050 Laptop (6GB) では 896×1152・30ステップで **1枚あたり数分**が目安です。
+6. 終わるときはコンソールの画面で `Ctrl + C` を押すか、ウィンドウを閉じます。
+
+### VRAM が足りないとき (6GB 環境向け)
+
+生成中に `CUDA out of memory` が出る、または極端に遅い場合は、次を試してください。
+
+1. **解像度を下げる**: EmptyLatentImage ノードを 768×1024 や 640×896 にします (上限推奨は 896×1152)。
+2. **他の GPU アプリを閉じる**: ブラウザの動画再生やゲームなど、VRAM を使うものを終了します。
+3. **`--lowvram` で起動する**: ComfyUI を VRAM 節約モードで動かします。モデルを少しずつ GPU に読み込むため遅くなりますが、6GB でも安定します。
+   - `ComfyUI_windows_portable\run_nvidia_gpu.bat` をコピーして `run_nvidia_gpu_lowvram.bat` を作ります。
+   - メモ帳で開き、`main.py` の後ろに ` --lowvram` を足して保存します。
+
+     変更前: `.\python_embeded\python.exe -s ComfyUI\main.py --windows-standalone-build`
+     変更後: `.\python_embeded\python.exe -s ComfyUI\main.py --windows-standalone-build --lowvram`
+
+   - 以後はこの `run_nvidia_gpu_lowvram.bat` から起動します。
+4. **モデルのオフロードについて**: ComfyUI は標準でもメモリ管理が自動で、入りきらないモデルは RAM 側へ退避 (オフロード) します。`--lowvram` はその退避をより積極的に行う指定です。まずは通常起動で試し、不足する場合だけ `--lowvram` を使ってください。
+
+## プロンプトの書き換え方
+
+- 画面上の **Positive** ノードのテキストが「描きたい内容」、**Negative** ノードが「避けたい内容」です。
+- `prompts_hana.txt` にキャラ「月読 華」のブロックが 4 種 (通常 / 催眠 / 発情 / 衣服損傷) 入っているので、ブロックごと Positive に貼り替えて使ってください。ネガティブは共通のものを Negative に入れます。
+- Anima は Danbooru タグと自然な文章の併用が効きます。先頭の `masterpiece, best quality, score_7,` は品質指定なので基本そのままにしてください。
+- 解像度は EmptyLatentImage ノードで変更できます (初期値 896×1152)。6GB 環境では 896×1152 が上限推奨で、VRAM が足りないと感じたら 768×1024 などに下げてください。
+- KSampler の seed を変えると別の絵になります (`randomize` だと毎回ランダム)。
+
+## LoRA を使う場合
+
+- `.safetensors` の LoRA ファイルを次に置きます。
+
+```
+ComfyUI_windows_portable\ComfyUI\models\loras\
+```
+
+- ワークフロー上で UNETLoader と KSampler の間に **LoraLoader** ノードを挟み、置いたファイルを選ぶと有効になります。
+- 注意: sd-scripts 形式で学習された Anima 用 LoRA は、そのままでは ComfyUI で読み込まれない (無言で無視される) ことがあります。その場合は ComfyUI 形式への変換が必要です。
+
+## 補足
+
+- セットアップ (ダウンロード) のときだけインターネット接続が必要です。**セットアップ後は完全ローカル・オフラインで動作します。**
+- Anima は CircleStone Labs / Comfy Org のモデルで、ライセンスは非商用系です。生成した画像の扱いはモデル配布ページ (Hugging Face: circlestone-labs/Anima) の条件を確認してください。
+- ComfyUI 本体は公式 GitHub Releases (comfyanonymous/ComfyUI、現 Comfy-Org/ComfyUI) の Windows Portable NVIDIA 版を、セットアップ実行時点の最新版で取得します。
