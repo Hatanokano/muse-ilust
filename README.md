@@ -145,6 +145,7 @@ ComfyUI_windows_portable\ComfyUI\models\loras\
 
 - ワークフロー上で UNETLoader と KSampler の間に **LoraLoader** ノードを挟み、置いたファイルを選ぶと有効になります。
 - 注意: sd-scripts 形式で学習された Anima 用 LoRA は、そのままでは ComfyUI で読み込まれない (無言で無視される) ことがあります。その場合は ComfyUI 形式への変換が必要です。
+- **ChatGPT風 (gpt-image-2) LoRA**: Civitai の「Style > gpt-image-2」(Anima版) を ComfyUI 形式に変換した `gpt-image-2_anima-base1_v1-1_comfy.safetensors` を `models/loras` に置き、簡易UIの LoRA 欄で選びます。プロンプトにトリガー **`@gpt-image-2`** を入れるのが必須です。強さはまず 1.0、画が荒れるようなら 0.8 前後に下げてください。
 
 ## 補足
 
