@@ -70,6 +70,14 @@ PRESETS = [
         "coral-red bob hair and round glasses, smiling gently and waving at the viewer.",
     },
     {
+        "id": "hana_nocloth",
+        "label": "華・通常（衣服なし）",
+        "prompt": _HANA_BASE
+        + "gentle smile, waving hand, full body, standing, looking at viewer. "
+        "A petite adult woman animal therapist with coral-red bob hair and "
+        "round glasses, smiling gently and waving at the viewer.",
+    },
+    {
         "id": "hana_hypno",
         "label": "華・催眠",
         "prompt": _HANA_BASE
