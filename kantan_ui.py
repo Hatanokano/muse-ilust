@@ -116,6 +116,51 @@ PRESETS = [
     {"id": "free", "label": "自由入力", "prompt": "masterpiece, best quality, score_7, "},
 ]
 
+# プロンプト作成用パーツ (カテゴリ順に組み立てる。成人キャラ専用)
+PROMPT_PARTS = [
+    ("人物", ["1girl, solo", "2girls", "1girl, 1boy", "adult woman", "mature female"]),
+    ("髪", ["red hair", "pink hair", "lavender hair", "blonde hair", "black hair",
+           "brown hair", "silver hair", "white hair", "blue hair", "green hair",
+           "long hair", "short hair", "bob cut", "twintails", "ponytail",
+           "side ponytail", "high ponytail", "braid", "side braid", "ahoge",
+           "hairpin", "star hair ornament", "cat ears", "animal ears", "fox ears"]),
+    ("目・顔", ["blue eyes", "purple eyes", "red eyes", "green eyes", "brown eyes",
+              "pink eyes", "glasses", "round glasses", "blush", "fang"]),
+    ("表情", ["smile", "gentle smile", "open mouth", "closed eyes", "wink",
+             "embarrassed", "shy", "teary eyes", "tears", "surprised", "pout",
+             "empty eyes", "vacant stare", "heart-shaped pupils", "ahegao",
+             "torogao", "tongue out"]),
+    ("体型", ["petite", "small breasts", "medium breasts", "large breasts",
+             "huge breasts", "curvy", "slim", "thick thighs", "wide hips"]),
+    ("服装", ["sweater", "turtleneck sweater", "school uniform", "maid outfit",
+             "suit", "dress", "summer dress", "kimono", "bunny suit", "swimsuit",
+             "bikini", "micro bikini", "lingerie", "underwear", "stockings",
+             "thighhighs", "garter belt", "naked apron", "pajamas", "hoodie"]),
+    ("脱衣・露出", ["nude", "completely nude", "topless", "bottomless",
+                  "underwear only", "no bra", "no panties", "undressing",
+                  "clothes lift", "shirt lift", "skirt lift", "torn clothes",
+                  "wet clothes", "see-through", "nipples", "cleavage"]),
+    ("状態", ["aroused", "in heat", "hypnosis", "mind control", "drunk",
+             "sleepy", "bound", "restrained", "handcuffs", "collar", "leash",
+             "blindfold"]),
+    ("行為", ["kissing", "deep kissing", "groping", "breast grab", "sex",
+             "vaginal sex", "oral sex", "fellatio", "paizuri", "handjob",
+             "fingering", "masturbation", "female masturbation", "cunnilingus",
+             "missionary", "cowgirl position", "doggystyle", "standing sex",
+             "mating press", "spread legs", "legs up", "cum inside", "facial",
+             "tentacle sex", "tentacles"]),
+    ("ポーズ", ["standing", "sitting", "lying", "on back", "kneeling", "squatting",
+              "all fours", "arms up", "arms behind back", "hands on hips",
+              "leaning forward", "waving hand", "looking at viewer", "looking back"]),
+    ("場所", ["indoors", "bedroom", "on bed", "bathroom", "shower", "cafe",
+             "classroom", "office", "outdoors", "street", "park", "beach",
+             "night", "sunset", "library", "hotel room"]),
+    ("構図", ["full body", "upper body", "cowboy shot", "close-up", "face focus",
+             "from front", "from side", "from behind", "from below",
+             "from above", "pov"]),
+]
+NSFW_CATS = {"脱衣・露出", "状態", "行為"}
+
 SAMPLERS = [
     "er_sde",
     "euler",
@@ -349,6 +394,18 @@ PAGE = """<!DOCTYPE html>
   .presets button { padding: 7px 13px; border-radius: 999px; border: 1px solid #555;
     background: #2a2a33; color: #eee; cursor: pointer; font-size: 13px; }
   .presets button.on { background: #7a5af8; border-color: #7a5af8; color: #fff; }
+  details { background: #23232b; border: 1px solid #444; border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-size: 14px; }
+  .cat { margin-top: 10px; }
+  .catname { font-size: 12px; color: #bbb; margin-bottom: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 5px 10px; border-radius: 999px; border: 1px solid #555;
+    background: #2a2a33; color: #ddd; cursor: pointer; font-size: 12px; }
+  .chip.on { background: #7a5af8; border-color: #7a5af8; color: #fff; }
+  .brow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .brow button { padding: 8px 12px; border-radius: 8px; border: 1px solid #555;
+    background: #2a2a33; color: #eee; cursor: pointer; font-size: 13px; }
   textarea { width: 100%; box-sizing: border-box; background: #26262e; color: #eee;
     border: 1px solid #444; border-radius: 8px; padding: 10px; font-size: 14px; }
   label { display: block; font-size: 12px; color: #bbb; margin: 10px 0 4px; }
@@ -377,6 +434,19 @@ PAGE = """<!DOCTYPE html>
   <h1>txt2img かんたん生成 (Anima)</h1>
   <div class="sub">Stable Diffusion WebUI 風の画面です。プリセットかプロンプトを入れて「生成する」を押すだけ。RTX 3050 では1枚に数分かかります。</div>
   <div class="presets" id="presets"></div>
+  <details id="builder">
+    <summary>プロンプト作成 (タグを押して組み立てる / エロタグあり)</summary>
+    <div id="partcats"></div>
+    <label>組み立て結果</label>
+    <textarea id="built" rows="4" readonly></textarea>
+    <div class="brow">
+      <button id="usebuilt" type="button">このプロンプトを使う</button>
+      <button id="copybuilt" type="button">コピー</button>
+      <button id="randok" type="button">ランダム (通常)</button>
+      <button id="randero" type="button">ランダム (エロ)</button>
+      <button id="clearbuilt" type="button">全クリア</button>
+    </div>
+  </details>
   <label>プロンプト (Positive)</label>
   <textarea id="pos" rows="5"></textarea>
   <label>ネガティブプロンプト (Negative)</label>
@@ -456,6 +526,8 @@ const PRESETS = __PRESETS__;
 const NEG = __NEGATIVE__;
 const SAMPLERS = __SAMPLERS__;
 const SCHEDULERS = __SCHEDULERS__;
+const PARTS = __PARTS__;
+const NSFW_CATS = __NSFW_CATS__;
 const $ = id => document.getElementById(id);
 $('neg').value = NEG;
 SAMPLERS.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; $('sampler').appendChild(o); });
@@ -496,6 +568,90 @@ PRESETS.forEach((p, i) => {
   if (i === 0) { b.classList.add('on'); $('pos').value = p.prompt; }
   $('presets').appendChild(b);
 });
+// ---- プロンプト作成 (タグ組み立て) ----
+const selected = new Map();  // catIndex -> Set of tags
+function assemble() {
+  const tags = [];
+  PARTS.forEach((cat, ci) => {
+    const set = selected.get(ci);
+    if (!set) return;
+    cat[1].forEach(t => { if (set.has(t)) tags.push(t); });
+  });
+  $('built').value = 'masterpiece, best quality, score_7' + (tags.length ? ', ' + tags.join(', ') : '');
+}
+PARTS.forEach((cat, ci) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'cat';
+  const name = document.createElement('div');
+  name.className = 'catname';
+  name.textContent = cat[0] + (NSFW_CATS.includes(cat[0]) ? ' (エロ)' : '');
+  wrap.appendChild(name);
+  const chips = document.createElement('div');
+  chips.className = 'chips';
+  cat[1].forEach(tag => {
+    const c = document.createElement('button');
+    c.type = 'button';
+    c.className = 'chip';
+    c.textContent = tag;
+    c.dataset.cat = ci;
+    c.dataset.tag = tag;
+    c.onclick = () => {
+      if (!selected.has(ci)) selected.set(ci, new Set());
+      const set = selected.get(ci);
+      if (set.has(tag)) { set.delete(tag); c.classList.remove('on'); }
+      else { set.add(tag); c.classList.add('on'); }
+      assemble();
+    };
+    chips.appendChild(c);
+  });
+  wrap.appendChild(chips);
+  $('partcats').appendChild(wrap);
+});
+assemble();
+function clearBuilt() {
+  selected.clear();
+  document.querySelectorAll('.chip.on').forEach(x => x.classList.remove('on'));
+  assemble();
+}
+$('clearbuilt').onclick = clearBuilt;
+$('usebuilt').onclick = () => {
+  $('pos').value = $('built').value;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+};
+$('copybuilt').onclick = () => {
+  if (navigator.clipboard) navigator.clipboard.writeText($('built').value);
+};
+function pickN(arr, n) {
+  const copy = [...arr];
+  const out = [];
+  while (copy.length && out.length < n) {
+    out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
+  }
+  return out;
+}
+function randomBuild(ero) {
+  clearBuilt();
+  const plan = ero
+    ? [['人物',1,1],['髪',2,3],['目・顔',1,2],['表情',1,1],['体型',1,1],
+       ['脱衣・露出',1,2],['状態',0,1],['行為',1,2],['ポーズ',1,1],['場所',1,1],['構図',1,1]]
+    : [['人物',1,1],['髪',2,3],['目・顔',1,2],['表情',1,1],['体型',0,1],
+       ['服装',1,1],['ポーズ',1,1],['場所',1,1],['構図',1,1]];
+  plan.forEach(([name, mn, mx]) => {
+    const ci = PARTS.findIndex(c => c[0] === name);
+    if (ci < 0) return;
+    const n = mn + Math.floor(Math.random() * (mx - mn + 1));
+    if (n <= 0) return;
+    if (!selected.has(ci)) selected.set(ci, new Set());
+    pickN(PARTS[ci][1], n).forEach(t => selected.get(ci).add(t));
+  });
+  document.querySelectorAll('.chip').forEach(c => {
+    const set = selected.get(parseInt(c.dataset.cat, 10));
+    if (set && set.has(c.dataset.tag)) c.classList.add('on');
+  });
+  assemble();
+}
+$('randok').onclick = () => randomBuild(false);
+$('randero').onclick = () => randomBuild(true);
 // 前回の入力を復元
 try {
   const saved = JSON.parse(localStorage.getItem('kantan') || '{}');
@@ -599,6 +755,8 @@ class Handler(BaseHTTPRequestHandler):
             page = page.replace("__NEGATIVE__", json.dumps(NEGATIVE, ensure_ascii=False))
             page = page.replace("__SAMPLERS__", json.dumps(SAMPLERS))
             page = page.replace("__SCHEDULERS__", json.dumps(SCHEDULERS))
+            page = page.replace("__PARTS__", json.dumps(PROMPT_PARTS, ensure_ascii=False))
+            page = page.replace("__NSFW_CATS__", json.dumps(sorted(NSFW_CATS), ensure_ascii=False))
             self._send(200, page)
         elif path == "/loras":
             self._send(200, json.dumps(list_loras(), ensure_ascii=False), "application/json")
