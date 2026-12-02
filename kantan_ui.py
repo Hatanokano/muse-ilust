@@ -117,47 +117,78 @@ PRESETS = [
 ]
 
 # プロンプト作成用パーツ (カテゴリ順に組み立てる。成人キャラ専用)
+# 各タグは (英語タグ, 日本語ラベル) のペア。画面は日本語、出力は英語タグ。
 PROMPT_PARTS = [
-    ("人物", ["1girl, solo", "2girls", "1girl, 1boy", "adult woman", "mature female"]),
-    ("髪", ["red hair", "pink hair", "lavender hair", "blonde hair", "black hair",
-           "brown hair", "silver hair", "white hair", "blue hair", "green hair",
-           "long hair", "short hair", "bob cut", "twintails", "ponytail",
-           "side ponytail", "high ponytail", "braid", "side braid", "ahoge",
-           "hairpin", "star hair ornament", "cat ears", "animal ears", "fox ears"]),
-    ("目・顔", ["blue eyes", "purple eyes", "red eyes", "green eyes", "brown eyes",
-              "pink eyes", "glasses", "round glasses", "blush", "fang"]),
-    ("表情", ["smile", "gentle smile", "open mouth", "closed eyes", "wink",
-             "embarrassed", "shy", "teary eyes", "tears", "surprised", "pout",
-             "empty eyes", "vacant stare", "heart-shaped pupils", "ahegao",
-             "torogao", "tongue out"]),
-    ("体型", ["petite", "small breasts", "medium breasts", "large breasts",
-             "huge breasts", "curvy", "slim", "thick thighs", "wide hips"]),
-    ("服装", ["sweater", "turtleneck sweater", "school uniform", "maid outfit",
-             "suit", "dress", "summer dress", "kimono", "bunny suit", "swimsuit",
-             "bikini", "micro bikini", "lingerie", "underwear", "stockings",
-             "thighhighs", "garter belt", "naked apron", "pajamas", "hoodie"]),
-    ("脱衣・露出", ["nude", "completely nude", "topless", "bottomless",
-                  "underwear only", "no bra", "no panties", "undressing",
-                  "clothes lift", "shirt lift", "skirt lift", "torn clothes",
-                  "wet clothes", "see-through", "nipples", "cleavage"]),
-    ("状態", ["aroused", "in heat", "hypnosis", "mind control", "drunk",
-             "sleepy", "bound", "restrained", "handcuffs", "collar", "leash",
-             "blindfold"]),
-    ("行為", ["kissing", "deep kissing", "groping", "breast grab", "sex",
-             "vaginal sex", "oral sex", "fellatio", "paizuri", "handjob",
-             "fingering", "masturbation", "female masturbation", "cunnilingus",
-             "missionary", "cowgirl position", "doggystyle", "standing sex",
-             "mating press", "spread legs", "legs up", "cum inside", "facial",
-             "tentacle sex", "tentacles"]),
-    ("ポーズ", ["standing", "sitting", "lying", "on back", "kneeling", "squatting",
-              "all fours", "arms up", "arms behind back", "hands on hips",
-              "leaning forward", "waving hand", "looking at viewer", "looking back"]),
-    ("場所", ["indoors", "bedroom", "on bed", "bathroom", "shower", "cafe",
-             "classroom", "office", "outdoors", "street", "park", "beach",
-             "night", "sunset", "library", "hotel room"]),
-    ("構図", ["full body", "upper body", "cowboy shot", "close-up", "face focus",
-             "from front", "from side", "from behind", "from below",
-             "from above", "pov"]),
+    ("人物", [("1girl, solo", "女の子1人"), ("2girls", "女の子2人"),
+              ("1girl, 1boy", "男女ペア"), ("adult woman", "大人の女性"),
+              ("mature female", "成熟した女性")]),
+    ("髪", [("red hair", "赤髪"), ("pink hair", "ピンク髪"), ("lavender hair", "ラベンダー髪"),
+           ("blonde hair", "金髪"), ("black hair", "黒髪"), ("brown hair", "茶髪"),
+           ("silver hair", "銀髪"), ("white hair", "白髪"), ("blue hair", "青髪"),
+           ("green hair", "緑髪"), ("long hair", "ロングヘア"), ("short hair", "ショートヘア"),
+           ("bob cut", "ボブカット"), ("twintails", "ツインテール"), ("ponytail", "ポニーテール"),
+           ("side ponytail", "サイドポニー"), ("high ponytail", "高いポニーテール"),
+           ("braid", "三つ編み"), ("side braid", "サイド三つ編み"), ("ahoge", "アホ毛"),
+           ("hairpin", "ヘアピン"), ("star hair ornament", "星の髪飾り"),
+           ("cat ears", "猫耳"), ("animal ears", "ケモ耳"), ("fox ears", "狐耳")]),
+    ("目・顔", [("blue eyes", "青い目"), ("purple eyes", "紫の目"), ("red eyes", "赤い目"),
+              ("green eyes", "緑の目"), ("brown eyes", "茶色い目"), ("pink eyes", "ピンクの目"),
+              ("glasses", "メガネ"), ("round glasses", "丸メガネ"), ("blush", "赤面"),
+              ("fang", "牙")]),
+    ("表情", [("smile", "笑顔"), ("gentle smile", "優しい笑顔"), ("open mouth", "口を開ける"),
+             ("closed eyes", "閉じ目"), ("wink", "ウインク"), ("embarrassed", "恥ずかしい"),
+             ("shy", "照れる"), ("teary eyes", "涙目"), ("tears", "涙"),
+             ("surprised", "驚き"), ("pout", "むくれ顔"), ("empty eyes", "虚ろな目"),
+             ("vacant stare", "うつろな視線"), ("heart-shaped pupils", "ハート瞳"),
+             ("ahegao", "アヘ顔"), ("torogao", "トロ顔"), ("tongue out", "舌出し")]),
+    ("体型", [("petite", "小柄"), ("small breasts", "小さい胸"), ("medium breasts", "普通の胸"),
+             ("large breasts", "大きい胸"), ("huge breasts", "巨大な胸"), ("curvy", "むっちり"),
+             ("slim", "スリム"), ("thick thighs", "太い太もも"), ("wide hips", "大きいお尻")]),
+    ("服装", [("sweater", "セーター"), ("turtleneck sweater", "タートルネック"),
+             ("school uniform", "制服"), ("maid outfit", "メイド服"), ("suit", "スーツ"),
+             ("dress", "ドレス"), ("summer dress", "夏ドレス"), ("kimono", "着物"),
+             ("bunny suit", "バニースーツ"), ("swimsuit", "水着"), ("bikini", "ビキニ"),
+             ("micro bikini", "マイクロビキニ"), ("lingerie", "ランジェリー"),
+             ("underwear", "下着"), ("stockings", "ストッキング"),
+             ("thighhighs", "ニーソックス"), ("garter belt", "ガーターベルト"),
+             ("naked apron", "裸エプロン"), ("pajamas", "パジャマ"), ("hoodie", "パーカー")]),
+    ("脱衣・露出", [("nude", "裸"), ("completely nude", "全裸"), ("topless", "トップレス"),
+                  ("bottomless", "下半身裸"), ("underwear only", "下着のみ"),
+                  ("no bra", "ノーブラ"), ("no panties", "ノーパン"), ("undressing", "脱衣中"),
+                  ("clothes lift", "服めくり"), ("shirt lift", "シャツめくり"),
+                  ("skirt lift", "スカートめくり"), ("torn clothes", "破れた服"),
+                  ("wet clothes", "濡れた服"), ("see-through", "透け"), ("nipples", "乳首"),
+                  ("cleavage", "谷間")]),
+    ("状態", [("aroused", "興奮"), ("in heat", "発情"), ("hypnosis", "催眠"),
+             ("mind control", "洗脳・精神支配"), ("drunk", "酔い"), ("sleepy", "眠い"),
+             ("bound", "拘束"), ("restrained", "拘束・固定"), ("handcuffs", "手錠"),
+             ("collar", "首輪"), ("leash", "リード"), ("blindfold", "目隠し")]),
+    ("行為", [("kissing", "キス"), ("deep kissing", "ディープキス"), ("groping", "まさぐり"),
+             ("breast grab", "胸掴み"), ("sex", "セックス"), ("vaginal sex", "セックス(膣)"),
+             ("oral sex", "オーラルセックス"), ("fellatio", "フェラチオ"),
+             ("paizuri", "パイズリ"), ("handjob", "手コキ"), ("fingering", "指入れ"),
+             ("masturbation", "オナニー"), ("female masturbation", "女性オナニー"),
+             ("cunnilingus", "クンニ"), ("missionary", "正常位"), ("cowgirl position", "騎乗位"),
+             ("doggystyle", "バック"), ("standing sex", "立ちセックス"),
+             ("mating press", "種付けプレス"), ("spread legs", "開脚"), ("legs up", "脚上げ"),
+             ("cum inside", "中出し"), ("facial", "顔射"), ("tentacle sex", "触手セックス"),
+             ("tentacles", "触手")]),
+    ("ポーズ", [("standing", "立ち"), ("sitting", "座り"), ("lying", "寝転び"),
+              ("on back", "仰向け"), ("kneeling", "膝立ち"), ("squatting", "しゃがみ"),
+              ("all fours", "四つん這い"), ("arms up", "両手上げ"),
+              ("arms behind back", "後ろ手"), ("hands on hips", "腰に手"),
+              ("leaning forward", "前かがみ"), ("waving hand", "手を振る"),
+              ("looking at viewer", "こちらを見る"), ("looking back", "振り返り")]),
+    ("場所", [("indoors", "屋内"), ("bedroom", "寝室"), ("on bed", "ベッドの上"),
+             ("bathroom", "浴室"), ("shower", "シャワー"), ("cafe", "カフェ"),
+             ("classroom", "教室"), ("office", "オフィス"), ("outdoors", "屋外"),
+             ("street", "街中"), ("park", "公園"), ("beach", "ビーチ"),
+             ("night", "夜"), ("sunset", "夕方"), ("library", "図書館"),
+             ("hotel room", "ホテル")]),
+    ("構図", [("full body", "全身"), ("upper body", "上半身"), ("cowboy shot", "太ももから上"),
+             ("close-up", "アップ"), ("face focus", "顔アップ"), ("from front", "正面"),
+             ("from side", "横から"), ("from behind", "後ろから"), ("from below", "下から"),
+             ("from above", "上から"), ("pov", "主観視点")]),
 ]
 NSFW_CATS = {"脱衣・露出", "状態", "行為"}
 
@@ -575,7 +606,7 @@ function assemble() {
   PARTS.forEach((cat, ci) => {
     const set = selected.get(ci);
     if (!set) return;
-    cat[1].forEach(t => { if (set.has(t)) tags.push(t); });
+    cat[1].forEach(pair => { if (set.has(pair[0])) tags.push(pair[0]); });
   });
   $('built').value = 'masterpiece, best quality, score_7' + (tags.length ? ', ' + tags.join(', ') : '');
 }
@@ -588,11 +619,13 @@ PARTS.forEach((cat, ci) => {
   wrap.appendChild(name);
   const chips = document.createElement('div');
   chips.className = 'chips';
-  cat[1].forEach(tag => {
+  cat[1].forEach(pair => {
+    const tag = pair[0];
     const c = document.createElement('button');
     c.type = 'button';
     c.className = 'chip';
-    c.textContent = tag;
+    c.textContent = pair[1];
+    c.title = tag;
     c.dataset.cat = ci;
     c.dataset.tag = tag;
     c.onclick = () => {
@@ -642,7 +675,7 @@ function randomBuild(ero) {
     const n = mn + Math.floor(Math.random() * (mx - mn + 1));
     if (n <= 0) return;
     if (!selected.has(ci)) selected.set(ci, new Set());
-    pickN(PARTS[ci][1], n).forEach(t => selected.get(ci).add(t));
+    pickN(PARTS[ci][1], n).forEach(pair => selected.get(ci).add(pair[0]));
   });
   document.querySelectorAll('.chip').forEach(c => {
     const set = selected.get(parseInt(c.dataset.cat, 10));
