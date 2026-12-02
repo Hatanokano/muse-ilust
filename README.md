@@ -62,6 +62,26 @@ ComfyUI_windows_portable\ComfyUI\models\
   vae\qwen_image_vae.safetensors                 (約 0.25GB)
 ```
 
+## セットアップ (手動・スクリプトを使わない方法)
+
+`setup.ps1` を実行する代わりに、ブラウザのダウンロードだけで揃える方法です。借り物 PC など、スクリプト実行を避けたい場合はこちらをどうぞ。置き場所は USB メモリ / 外付け SSD の中でも構いません。
+
+1. **ComfyUI 本体** を公式 GitHub からダウンロードします。
+   - https://github.com/Comfy-Org/ComfyUI/releases/latest を開き、Assets の中にある **`ComfyUI_windows_portable_nvidia.7z`** (約 2GB) をダウンロードします。
+   - 7-Zip で展開すると `ComfyUI_windows_portable` フォルダができます。これが本体一式です。
+2. **Anima モデル 3 点** を Hugging Face からダウンロードし、本体の中の所定フォルダに置きます (フォルダがなければ作ってください)。
+   - `anima-base-v1.0.safetensors` (約 4.2GB)
+     https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors
+     → `ComfyUI_windows_portable\ComfyUI\models\diffusion_models\` へ
+   - `qwen_3_06b_base.safetensors` (約 1.2GB)
+     https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors
+     → `ComfyUI_windows_portable\ComfyUI\models\text_encoders\` へ
+   - `qwen_image_vae.safetensors` (約 0.25GB)
+     https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors
+     → `ComfyUI_windows_portable\ComfyUI\models\vae\` へ
+3. このリポジトリの `workflow_anima.json` と `prompts_hana.txt` を、使いやすい場所に置いておきます。
+4. あとは下の「起動方法」からそのまま進めば生成できます。
+
 ## 起動方法
 
 1. `ComfyUI_windows_portable\run_nvidia_gpu.bat` をダブルクリックします。
